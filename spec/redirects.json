@@ -52,6 +52,7 @@
     "/programs",
     "/programs/academies",
     "/programs/bootcamps",
+    "/for-schools",
     "/locations/[slug]",
     "/dygi-drive",
     "/store",
@@ -66,11 +67,14 @@
     "/safeguarding",
     "/contact-dygi/business",
     "/contact-dygi/enroll",
-    "/book/success",
-    "/book/cancelled",
     "/checkout/success",
     "/checkout/cancelled"
   ],
+
+  "deferred_routes": {
+    "note": "D-08: booking lives on the separate drive.dygi.org site. These routes are NOT created on dygi.org.",
+    "paths": ["/book/success", "/book/cancelled"]
+  },
 
   "external": {
     "dygidrive.com": {

@@ -1,24 +1,34 @@
 import Link from 'next/link';
 
 /**
- * Footer per build-kit comp: deep-navy surface, mark logo, three-column link
- * grid (Programs / Team / Privacy · Drive / News / Terms · Locations / App /
- * Safeguarding), and the organisation line.
+ * Footer per build-kit comp: deep-navy surface, mark logo, four-column link
+ * grid (Programs / For schools / Hub · Drive / Locations / Events / News · App /
+ * Team / Sponsors / Volunteer · Privacy / Terms / Accessibility / Safeguarding),
+ * and the organisation line.
  */
 const columns = [
   [
     { href: '/programs', label: 'Programs' },
-    { href: '/dygi-team', label: 'Team' },
-    { href: '/privacy', label: 'Privacy' },
+    { href: '/programs/academies', label: 'Academies' },
+    { href: '/for-schools', label: 'For schools' },
+    { href: '/dygi-hub', label: 'DYGI Hub' },
   ],
   [
     { href: '/dygi-drive', label: 'DYGI Drive' },
+    { href: '/locations', label: 'Locations' },
+    { href: '/events', label: 'Events' },
     { href: '/newsletter', label: 'News' },
-    { href: '/terms', label: 'Terms' },
   ],
   [
-    { href: '/locations', label: 'Locations' },
     { href: '/app', label: 'DYGI App' },
+    { href: '/dygi-team', label: 'Team' },
+    { href: '/get-involved', label: 'Sponsors' },
+    { href: '/volunteer', label: 'Volunteer' },
+  ],
+  [
+    { href: '/privacy', label: 'Privacy' },
+    { href: '/terms', label: 'Terms' },
+    { href: '/accessibility', label: 'Accessibility' },
     { href: '/safeguarding', label: 'Safeguarding' },
   ],
 ];
@@ -36,7 +46,7 @@ export function SiteFooter() {
 
         <nav
           aria-label="Footer"
-          className="grid grid-cols-2 gap-x-12 gap-y-3 text-[15px] sm:grid-cols-3"
+          className="grid grid-cols-2 gap-x-12 gap-y-3 text-[15px] sm:grid-cols-4"
         >
           {columns.map((column, index) => (
             <div key={index} className="space-y-3">

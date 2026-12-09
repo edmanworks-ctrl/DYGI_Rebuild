@@ -33,6 +33,8 @@
   },
 
   "booking": {
+    "status": "deferred from the dygi.org rebuild — built on the separate drive.dygi.org site (D-08)",
+    "host": "drive.dygi.org (its own site)",
     "engine": "in-house (D-02), staff-gated availability (D-06)",
     "availability_source": "Sanity AvailabilityWindow documents",
     "pricing_source": "Sanity BookingPackage, with per-location overrides (D-03)",
@@ -99,7 +101,7 @@
     "sitemap": "generated (replaces the current 1-URL sitemap with lastmod 2025-01-14)",
     "robots": "generated (none exists today)",
     "structured_data": ["NGO", "Event", "Product", "Article", "Person", "EducationalOccupationalProgram"],
-    "redirects": "next.config.js redirects() — see redirects.json",
+    "redirects": "middleware.ts + redirects.json (literal 301; next.config redirects() rejected for emitting 308)",
     "canonical_host": "www.dygi.org",
     "search_console": "property already verified via meta tag; reuse for sitemap submission"
   },
@@ -141,7 +143,8 @@
   "open_architecture_questions": [
     "Store shipping: collect a shipping address via Stripe Checkout, or pickup-only at a Location? (affects Product.shippingProfile defaults)",
     "Resend vs keeping EmailJS for v1 — Resend recommended, but it is a new account",
-    "Plausible account: self-hosted or cloud? Only needed if GA4 is deemed unsuitable on youth flows"
+    "Plausible account: self-hosted or cloud? Only needed if GA4 is deemed unsuitable on youth flows",
+    "DYGI Drive site URL: confirm drive.dygi.org is the commercial address (portfolio map 'still open' #3; decisions.md D-08)"
   ]
 }
 

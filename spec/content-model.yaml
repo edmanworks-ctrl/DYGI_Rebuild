@@ -148,7 +148,9 @@ Form:
     privacyUrl: url
 
 # ---------------------------------------------------------------------------
-# Booking types [NEW] — D-02, D-03, D-04, D-06
+# Booking types [NEW] — D-02, D-03, D-04, D-06  ·  DEFERRED to drive.dygi.org (D-08)
+# These are the target for the separate Drive site. Kept here (mark-not-delete);
+# not built on dygi.org. See decisions.md D-08 and spec/portfolio-map.md.
 # ---------------------------------------------------------------------------
 
 BookingPackage:

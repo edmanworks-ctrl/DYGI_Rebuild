@@ -11,6 +11,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
  */
 const nav = [
   { label: 'Programs', href: '/programs' },
+  { label: 'For schools', href: '/for-schools' },
   { label: 'DYGI Drive', href: '/dygi-drive' },
   { label: 'Locations', href: '/locations' },
   { label: 'About', href: '/about-dygi' },

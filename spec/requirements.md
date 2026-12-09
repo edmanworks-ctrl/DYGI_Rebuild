@@ -1,6 +1,6 @@
 # DYGI Website Rebuild — Requirements (v2)
 
-Traces to `decisions.md` (D-01…D-07) and `audit-findings.md` (Dec 2, 2026 crawl).
+Traces to `decisions.md` (D-01…D-08) and `audit-findings.md` (Dec 2, 2026 crawl).
 
 ---
 
@@ -8,8 +8,9 @@ Traces to `decisions.md` (D-01…D-07) and `audit-findings.md` (Dec 2, 2026 craw
 
 Replace the vendor-built Vercel frontend with a maintainable Next.js site that
 reuses the existing **Sanity** project and **HubSpot** portal, and that turns
-dygi.org into a working hub for four conversions: **Drive bookings, store orders,
-programme signups, and partner inquiries** — plus donations.
+dygi.org into a working hub for **store orders, programme signups, partner
+inquiries, and app downloads** — plus donations. **Drive bookings** are handled on
+the separate `drive.dygi.org` site (D-08), which dygi.org links to with a teaser.
 
 ---
 
@@ -27,11 +28,12 @@ from CMS `Product` documents; each product opens a Stripe Checkout session.
 Stripe supplies receipts; Stripe Tax applies; a webhook sends the order
 notification email. **No cart and no inventory management in v1.**
 
-**FR-04 — DYGI Drive page.** `/dygi-drive` shows the service, real photos, and
-`BookingPackage` cards (price, deposit, inclusions), with two paths: a
-self-serve availability check and an organisation inquiry. The availability
-section is staff-gated and, when empty, shows an inquiry prompt. It must never
-render "Coming soon" again.
+**FR-04 — DYGI Drive teaser page (re-scoped by D-08).** `/dygi-drive` is a teaser
+on dygi.org, not the booking page: one line on what the Drive is, why it exists,
+the proof (schools that booked, the state fair), one photo or video, and two CTAs —
+*Book a party* (to `drive.dygi.org`) and *Bring it to your school* (`/for-schools`).
+It leaves out price, dates, inclusions, booking, and FAQ, which live on the Drive
+site. It must never render "Coming soon" again.
 
 **FR-05 — App page.** `/app` embeds the promo video with captions and links to
 the App Store and Google Play. The Play link is published only after
@@ -84,7 +86,9 @@ generated `sitemap.xml` and `robots.txt`; JSON-LD for `NGO`, `Event`, `Product`,
 on **and** the metric is marked `verified`. If no metric qualifies, the section
 is absent. The site must never render `0+` or an unverified number.
 
-**FR-17 — Drive booking engine.** The booking flow: select location → date →
+**FR-17 — Drive booking engine.** > **Deferred by D-08.** This engine is built on
+`drive.dygi.org`, not in the dygi.org rebuild. Kept here as that site's spec.
+The booking flow: select location → date →
 window → package → guardian/youth details + consent → Stripe Checkout deposit →
 confirmation. Requirements:
 - An **atomic capacity check** at hold creation.
@@ -98,14 +102,16 @@ confirmation. Requirements:
   in Sanity Studio; refunds are manual in Stripe.
 - No customer portal, no self-serve reschedule, no automated reminders in v1.
 
-**FR-18 — Booking packages.** `BookingPackage` carries price, deposit amount,
-inclusions, duration, status, and **per-location price overrides**. The page and
-the flow read from one source of truth.
+**FR-18 — Booking packages.** > **Deferred by D-08.** Built on `drive.dygi.org`.
+`BookingPackage` carries price, deposit amount, inclusions, duration, status, and
+**per-location price overrides**. The page and the flow read from one source of truth.
 
-**FR-19 — Organisation inquiry.** "Bring the Drive to your organisation" submits
-to a HubSpot deal in the Drive pipeline with organisation, venue, date range,
-headcount, and goals; the submitter receives a confirmation email. Steven's
-HubSpot Meetings link is available for sales calls.
+**FR-19 — For schools page (re-scoped by D-08).** `/for-schools` packages every
+program for a school audience (Drive, Academy, Bootcamps, Tech Hub) and routes a
+school to the business inquiry (`/contact-dygi/business`). The Drive-specific
+organisation inquiry — a HubSpot deal in the Drive pipeline with venue, date range,
+headcount, and goals — moves to `drive.dygi.org`; on dygi.org it is the for-schools
+conversation.
 
 **FR-20 — Donations.** `/donate` completes a one-time donation through Stripe
 Checkout with a receipt. Recurring giving is v2.
@@ -156,7 +162,9 @@ verified Search Console property.
 | Requirement | Decision | Evidence |
 |---|---|---|
 | FR-03 | D-01 | No store exists; HubSpot Payments has no catalogue |
-| FR-04, FR-17, FR-18 | D-02, D-03, D-04, D-06 | `/dygi-drive` 404; meetings link; 3 payment links |
+| FR-04 | D-08 | Portfolio map: Drive teaser on dygi.org, booking on drive.dygi.org |
+| FR-17, FR-18 | D-02, D-03, D-04, D-06 (deferred) | Booking engine moves to drive.dygi.org |
+| FR-19 | D-08 | For-schools page on dygi.org; Drive org inquiry on Drive site |
 | FR-11, FR-15 | D-05 | Sanity project + studio live; 1-URL sitemap |
 | FR-16 | D-07 | `0+` rendering on `/about-dygi` |
 | FR-08 | Default #11 | Past events under Upcoming; malformed Dec 23 |

@@ -2,7 +2,7 @@
   "_meta": {
     "project": "DYGI website rebuild v2",
     "date": "2026-12-02",
-    "basis": "decisions.md (D-01..D-07), requirements.md, design.md",
+    "basis": "decisions.md (D-01..D-08), requirements.md, design.md",
     "estimate_scale": "S = under 2h, M = 2-4h, L = 4-8h, XL = 1+ day",
     "owners": {
       "booking_ops": "Steven Seley",
@@ -113,11 +113,11 @@
     {
       "id": "T-11",
       "phase": "Day 2",
-      "title": "Drive page, packages, availability display",
+      "title": "Drive teaser page (D-08)",
       "owner": "agent",
-      "estimate": "M",
+      "estimate": "S",
       "status": "pending",
-      "acceptance": "/dygi-drive is live with hero, package cards (per-location price applied), how-it-works, FAQ, photos, sponsor wall. Availability section lists only future windows with remaining capacity. With no windows open it shows the inquiry prompt. No 'Coming soon' copy anywhere.",
+      "acceptance": "/dygi-drive is the D-08 teaser: hero with one photo and two CTAs (Book a party -> DRIVE_SITE_URL, Bring it to your school -> /for-schools), 'why it exists' copy, and proof chips (schools that booked, state fair). No packages, availability, FAQ, or 'Coming soon' copy on dygi.org. No dead links while the Drive site is not yet live.",
       "depends_on": ["T-07", "T-08"]
     },
     {
@@ -126,8 +126,8 @@
       "title": "Booking engine (critical path)",
       "owner": "agent + human QA",
       "estimate": "XL",
-      "status": "at-risk",
-      "acceptance": "Location/date/window/package selection; hold created with atomic capacity check before any Stripe session; 15-minute expiry releases capacity; Stripe Checkout deposit completes with a test card; webhook (signature verified) sets status confirmed; guardian confirmation + staff notification emails send; HubSpot Contact + Deal created (failure non-blocking); staff can move confirmed to completed/cancelled/no_show. Double-booking test: two simultaneous holds on the last slot must yield one success and one 409.",
+      "status": "deferred-to-drive-site",
+      "acceptance": "Deferred by D-08 — built on drive.dygi.org, not in the dygi.org rebuild. Location/date/window/package selection; hold created with atomic capacity check before any Stripe session; 15-minute expiry releases capacity; Stripe Checkout deposit completes with a test card; webhook (signature verified) sets status confirmed; guardian confirmation + staff notification emails send; HubSpot Contact + Deal created (failure non-blocking); staff can move confirmed to completed/cancelled/no_show. Double-booking test: two simultaneous holds on the last slot must yield one success and one 409.",
       "depends_on": ["T-11"],
       "risk": "Largest single item in the plan. If it slips, cut T-15 and T-16 or move T-20 to post-launch — do not cut the expiry/concurrency logic."
     },
@@ -138,7 +138,7 @@
       "owner": "agent",
       "estimate": "M",
       "status": "pending",
-      "acceptance": "/contact-dygi/business and /contact-dygi/enroll route to separate mailboxes and separate HubSpot pipelines, with distinct consent text and confirmation emails. The Drive inquiry creates a Deal in the Drive Bookings pipeline. All three forms enforce honeypot, Turnstile, rate limiting, and server validation.",
+      "acceptance": "/contact-dygi/business and /contact-dygi/enroll route to separate mailboxes and separate HubSpot pipelines, with distinct consent text and confirmation emails. /for-schools routes schools to the business inquiry (D-08); the Drive-specific deal flow lives on drive.dygi.org. All forms enforce honeypot, Turnstile, rate limiting, and server validation.",
       "depends_on": ["T-07"]
     },
     {
@@ -249,20 +249,30 @@
       "estimate": "S",
       "status": "pending",
       "acceptance": "Store, booking, and analytics owners confirmed in writing; conversion events reviewed against baseline; sitemap coverage and 404 report reviewed; booking no-show and refund rates reviewed."
+    },
+    {
+      "id": "T-25",
+      "phase": "Day 2",
+      "title": "For schools page (D-08)",
+      "owner": "agent",
+      "estimate": "S",
+      "status": "pending",
+      "acceptance": "/for-schools packages every program for a school audience (Drive, Academy, Bootcamps, Tech Hub), explains how it works, and routes to /contact-dygi/business. Linked from the header, footer, the Drive teaser, the 404 page, and the sitemap.",
+      "depends_on": ["T-06"]
     }
   ],
   "timeline": {
-    "critical_path": ["T-11", "T-12"],
-    "day_2_load": "T-11 through T-16 is more than one day of work with T-12 at XL. Plan for T-12 to spill into Day 3 morning, and run T-17/T-18 in parallel once forms are stable.",
+    "critical_path": ["T-11", "T-25"],
+    "day_2_load": "With T-12 (booking) deferred to drive.dygi.org, Day 2 is T-11, T-13, T-14, T-15, T-16, and T-25 — feasible in one day. Run T-17/T-18 in parallel once forms are stable.",
     "cut_order_if_slipping": ["T-16 donate (ship Day 4)", "T-15 app page (ship Day 4)", "T-20 trust pages (ship within week, but before any marketing push)"],
-    "never_cut": ["booking concurrency and 15-minute expiry", "webhook signature verification", "form rate limiting", "redirects"],
-    "reality_note": "The v1 document's three-day plan was written before the booking engine and the store existed. Three days is achievable only if T-02 through T-05 close during Day 0 and T-12 does not grow scope. Treat four working days as the honest estimate, three as the stretch."
+    "never_cut": ["booking concurrency and 15-minute expiry (on drive.dygi.org)", "webhook signature verification", "form rate limiting", "redirects"],
+    "reality_note": "The v1 document's three-day plan assumed an in-house booking engine. With booking deferred to drive.dygi.org (D-08), three days is realistic if T-02 through T-05 close during Day 0; treat four working days as a safe estimate."
   },
   "definition_of_done": [
     "Zero internal 404s; every legacy URL in redirects.json returns 301",
     "No metric renders unverified; the About page cannot show 0+",
     "Past events never appear under Upcoming; no event without an end time can publish",
-    "/dygi-drive live with working self-serve booking and inquiry fallback",
+    "/dygi-drive live as the D-08 teaser (Book a party -> Drive site, For schools) with no dead links",
     "One end-to-end test booking: deposit paid, webhook confirmed, emails sent, HubSpot deal created",
     "One end-to-end test purchase: Stripe receipt, staff notification, tax applied",
     "One end-to-end test donation",

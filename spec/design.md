@@ -8,13 +8,14 @@ Depends on `decisions.md`. Implements `requirements.md`.
 ## 1. Navigation — task-first, 5 groups + 2 buttons
 
 ```text
-Logo ── Programs ▾ ── DYGI Drive ── Store ── Get Involved ▾ ── About ▾ ── [Contact] [DONATE]
+Logo ── Programs ▾ ── For schools ── DYGI Drive ── Store ── Get Involved ▾ ── About ▾ ── [Contact] [DONATE]
 
 Programs ▾
   Academies                                         /programs/academies
   Bootcamps                                         /programs/bootcamps
   Locations                                         /locations
-DYGI Drive                                          /dygi-drive
+For schools                                         /for-schools
+DYGI Drive (teaser; booking on drive.dygi.org)      /dygi-drive
 Store                                               /store
 Get Involved ▾
   Donate                                            /donate
@@ -43,8 +44,8 @@ Rationale:
   "Invest" page (IT support, social media, event management, graphic design,
   digital literacy).
 - **Live slugs are kept** (`/about-dygi`, `/dygi-team`, `/get-involved`,
-  `/contact-dygi`); nav labels change, URLs do not. `/volunteer` and
-  `/partner` are the only new routes.
+  `/contact-dygi`); nav labels change, URLs do not. `/volunteer`, `/partner`, and
+  `/for-schools` are the new routes.
 
 ---
 
@@ -56,9 +57,10 @@ Rationale:
 | `/programs` | Program hub | Enroll / find location | Programs + Locations |
 | `/programs/academies` | Program listing | Register interest | Programs |
 | `/programs/bootcamps` | Program listing | Register interest | Programs |
+| `/for-schools` | School program hub | Business inquiry | Page |
 | `/locations` | Location directory | Find location | Locations (+ Mapbox) |
 | `/locations/[slug]` | Location detail (v1.1) | Directions / book | Location + Programs |
-| `/dygi-drive` | Service + booking | Book / Inquire | BookingPackages + AvailabilityWindows |
+| `/dygi-drive` | Drive teaser (hands off to drive.dygi.org) | Book a party / For schools | Page |
 | `/store` | Catalogue | Purchase | Products |
 | `/store/[slug]` | Product detail | Buy now (Stripe) | Product |
 | `/app` | App landing | Download | App metadata + video |
@@ -79,24 +81,25 @@ Rationale:
 | `/terms` | Legal (incl. booking & refund policy) | — | Static |
 | `/accessibility` | Legal | — | Static |
 | `/safeguarding` | Legal / trust | — | Static |
-| `/book/success`, `/book/cancelled` | Booking return states | — | Booking |
+| `/book/success`, `/book/cancelled` | *(deferred → drive.dygi.org)* | — | Booking |
 | `/checkout/success`, `/checkout/cancelled` | Store return states | — | Order |
 | `/404` (not-found) | Error | Search / top links | — |
 
 ---
 
-## 3. `/dygi-drive` page structure (D-06)
+## 3. `/dygi-drive` page structure — teaser (D-08)
 
-1. **Hero** — what the Drive is, one real photo, one sentence.
-2. **Packages** — `BookingPackage` cards: name, price, deposit, inclusions.
-3. **CTA 1 — "Check available dates"** (self-serve). If no open
-   `AvailabilityWindow` exists, this block renders: *"No dates currently open —
-   send an inquiry and we'll be in touch."* and the inquiry form anchor.
-4. **CTA 2 — "For schools & organisations"** → inquiry form (FR-19).
-5. **How it works**, **FAQ** (age range, supervision, what's included, travel
-   radius), **photos**, **sponsor wall** (existing `sponsor-dygi-drive` assets).
+> **Superseded by D-08.** The booking flow that used to live here is built on
+> `drive.dygi.org`. On dygi.org the page is a teaser that hands off.
 
-### Self-serve flow
+1. **Hero** — one line on what the Drive is (a truck with gaming PCs and
+   instructors that comes to you) + one photo. Two buttons: *Book a party* (to
+   `drive.dygi.org`) and *Bring it to your school* (`/for-schools`).
+2. **Why it exists** — it takes DYGI to kids wherever they are.
+3. **The proof** — schools that booked, the state fair.
+4. Leaves out price, dates, inclusions, booking, and FAQ — those live on Drive.
+
+### Self-serve flow — deferred to drive.dygi.org (D-08)
 
 ```text
 /dygi-drive
@@ -112,6 +115,9 @@ Rationale:
 ---
 
 ## 4. Booking state machine
+
+> **Deferred by D-08 (2026-12-07).** This state machine is built on
+> `drive.dygi.org`. Kept here as that site's spec; not part of the dygi.org build.
 
 ```text
                  ┌──────────────┐
@@ -154,6 +160,9 @@ checkout for the same last slot. Therefore:
 
 ## 5. Availability model (staff-gated)
 
+> **Deferred by D-08 (2026-12-07).** Availability windows live on
+> `drive.dygi.org`; not part of the dygi.org build.
+
 `AvailabilityWindow` documents in Sanity Studio:
 
 | Field | Purpose |
@@ -172,6 +181,10 @@ future windows exist, the page renders the inquiry prompt (FR-04).
 ---
 
 ## 6. Organisation inquiry flow
+
+> **Re-scoped by D-08 (2026-12-07).** On dygi.org, "For schools" (`/for-schools`)
+> routes to the business inquiry. The Drive-specific quote flow below moves to
+> `drive.dygi.org`.
 
 ```text
 /dygi-drive → "For schools & organisations"
@@ -216,7 +229,7 @@ collects a shipping address (standard) or not (pickup/digital).
 ## 9. 404 behaviour (FR-09)
 
 The 404 page carries: a short message, a search field, and top links (Home,
-DYGI Drive, Store, Events, Contact). It must be a real `not-found` route —
+DYGI Drive, For schools, Store, Events, Contact). It must be a real `not-found` route —
 today the SPA returns the homepage for unknown paths, which hides broken links
 instead of surfacing them.
 
@@ -252,7 +265,7 @@ linear path with a persistent summary of the chosen package, date, and deposit.
 4. **Trust above the fold.** Social proof and reassurance appear before the ask.
 5. **Never a dead end.** Every empty, error, or sold-out state offers a recovery path.
 
-### 12.1 Booking flow (`/dygi-drive`)
+### 12.1 Booking flow (`/dygi-drive`) — deferred to drive.dygi.org (D-08)
 
 - Four steps: **Location → Date & time → Package → Details & deposit**, with a step indicator.
 - **Sticky summary bar** carrying package, date, and deposit through every step.
@@ -333,12 +346,12 @@ linear path with a persistent summary of the chosen package, date, and deposit.
 **HOME**
 
 ```text
-┌ STICKY NAV · Programs · Drive · Store · Get Involved · About · [Contact] [DONATE]
+┌ STICKY NAV · Programs · For schools · Drive · Store · Get Involved · About · [Contact] [DONATE]
 ├ HERO (navy) headline + subline · [Explore programs] [Book the Drive]
 │  trust strip: 501(c)(3) · Minneapolis Foundation · verified youth count
 ├ AUDIENCE CARDS  For families · For students · For donors
 ├ METRICS (only when verified)
-├ DYGI DRIVE band → [Check availability]
+├ DYGI DRIVE band → [See the Drive] [For schools]
 ├ PROGRAMS preview (3 cards)
 ├ UPCOMING EVENTS (derived, max 3)
 ├ TESTIMONIAL + PARTNER LOGOS
@@ -348,14 +361,10 @@ linear path with a persistent summary of the chosen package, date, and deposit.
 **DYGI DRIVE**
 
 ```text
-┌ HERO "DYGI Drive" + real vehicle photo · [Check availability]
-├ PACKAGES (3 cards: price · deposit · includes) · [Book]
-├ AVAILABILITY staff-gated: location → date → slot
-│  empty state → [Send an inquiry]
-├ FOR SCHOOLS & ORGANISATIONS → inquiry form (HubSpot)
-├ HOW IT WORKS (3 steps) · FAQ
-├ PHOTOS + SPONSOR WALL
-└ CTA band
+┌ HERO "DYGI Drive" + one photo · [Book a party] [Bring it to your school]
+├ WHY IT EXISTS (one line + why)
+├ THE PROOF (schools that booked · state fair)
+└ CTA band → Book a party (Drive) · For schools
 ```
 
 **GET INVOLVED**

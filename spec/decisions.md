@@ -21,6 +21,10 @@ carts and bundle discounts are out of scope in v1.
 
 ## D-02 — Booking: custom, in-house, on the new site
 
+> **Superseded by D-08 (2026-12-07).** Drive booking now lives on its own site,
+> `drive.dygi.org`. This decision is kept for the record; the booking engine is
+> deferred from the dygi.org rebuild and is not built here.
+
 The Drive booking is built inside the rebuild. It replaces the current HubSpot
 Meetings flow for Drive bookings. `dygidrive.com` is **not** part of the picture:
 it does not resolve (NXDOMAIN), so there is no dependency and no redirect.
@@ -36,6 +40,9 @@ sales calls**, not Drive bookings.
 
 ## D-03 — Deposits vary per package × location
 
+> **Deferred by D-08 (2026-12-07).** Package pricing and deposit logic move to
+> `drive.dygi.org`; this stays the target for that build, not for dygi.org.
+
 The booking flow is package-aware with per-package pricing and a per-location
 price override.
 
@@ -46,6 +53,9 @@ found in the production bundle (likely three tiers). Those tiers seed the
 ---
 
 ## D-04 — Deposit collected at booking, via Stripe Checkout
+
+> **Deferred by D-08 (2026-12-07).** The deposit-at-booking flow moves to
+> `drive.dygi.org`; kept as the target for that build.
 
 The slot is not confirmed until payment succeeds; a Stripe webhook marks the
 booking `confirmed`. Refunds are manual from the Stripe dashboard in v1.
@@ -73,6 +83,10 @@ where they are — there is no content migration project. Only schema alignment.
 ---
 
 ## D-06 — Booking tracks: BOTH, on one `/dygi-drive` page
+
+> **Superseded by D-08 (2026-12-07).** Both tracks move to `drive.dygi.org`. On
+> dygi.org, `/dygi-drive` becomes a teaser that hands off to the Drive site; it no
+> longer hosts the self-serve engine or the org inquiry.
 
 | Track | Flow |
 |---|---|
@@ -110,6 +124,49 @@ never display `0+` again.
 
 ---
 
+## D-08 — Portfolio split: dygi.org is the hub; DYGI Drive gets its own site
+
+On 2026-12-07 DYGI published a **portfolio map** deciding which site each audience
+lands on (captured verbatim in `portfolio-map.md`). It sits above this package and
+settles where Drive *booking* lives.
+
+### What it settles
+
+| Item | Decision |
+|---|---|
+| dygi.org | The hub: why DYGI exists, every program, the proof. Sells the mission and routes people to the right product site. |
+| DYGI Drive | Its own site at **`drive.dygi.org`** — one job: price, dates, what's included, instructors, pay, reminders. |
+| `/dygi-drive` on dygi.org | A **teaser**: one line on what it is, why it exists, the proof (schools that booked, the state fair), one photo/video, and two buttons — *Book a party* (to Drive) and *Bring it to your school* (to For schools). Leaves out price, dates, inclusions, booking, and FAQ. |
+| **For schools** | A **new dygi.org page** (`/for-schools`): "every program, packaged for a school". Not a route on Drive. |
+| Academy vs Tech Hub | **Two pages** — `/programs/academies` and `/dygi-hub` are kept. Different lifecycle (Academy running now; Hub opening soon) and different CTAs. |
+| The app | Linked-but-separate. `/app` explains it and links to the stores (verified-only); no deep integration this phase. |
+
+### What is deferred (mark-not-delete)
+
+The in-house booking engine — packages, availability windows, deposits, the state
+machine, the org inquiry → HubSpot flow — moves to the `drive.dygi.org` build. In
+**this** repository it stays specified (D-03, D-04, D-06; FR-17, FR-18; `design.md`
+§§3–6; the booking types in `content-model.yaml`) but is tagged **deferred** and is
+not built on dygi.org.
+
+### The Drive URL is still open
+
+The map lists "what web address the Drive commercials show" as unresolved. The
+build uses one constant, `DRIVE_SITE_URL` (`lib/site.ts`, default
+`https://drive.dygi.org`, flagged TBD). Until the subdomain resolves, the teaser's
+*Book a party* button routes to the on-site Drive inquiry
+(`/contact-dygi/business`) so dygi.org never dead-ends; set
+`NEXT_PUBLIC_DRIVE_SITE_LIVE=true` to flip it to the Drive site once live.
+
+**Supersedes:** D-02 (booking on the new site → `drive.dygi.org`), the on-page
+booking of D-03/D-04/D-06, `design.md` §3 (Drive page structure) and §6 (org
+inquiry); re-scopes FR-04, FR-17, FR-18, FR-19.
+
+*Evidence:* `portfolio-map.md` (published 2026-12-07) and its four own-site tests —
+Drive passes all four; Academy and For schools pass none.
+
+---
+
 ## Stack (locked)
 
 | Layer | Choice | Note |
@@ -118,7 +175,7 @@ never display `0+` again.
 | Rendering | SSG for marketing pages; SSR/route handlers for forms, commerce, booking | FR-01 |
 | CMS | **Sanity, existing project `pz57gj4b`** | Studio: `dygi-studio.sanity.studio` |
 | Commerce | **Stripe Checkout** + Stripe Tax | Single payment rail |
-| Booking | In-house; availability in Sanity; Stripe deposits | D-02…D-04, D-06 |
+| Booking | Deferred to `drive.dygi.org`; target detailed in D-02…D-04, D-06 | D-08 |
 | CRM | **HubSpot, existing portal** | Pipelines: business, youth enrollment, drive bookings |
 | Email | **Resend** | Replaces EmailJS; EmailJS retired at cutover |
 | Images | Sanity CDN + existing Cloudinary (`dynw7lxhc`) | |

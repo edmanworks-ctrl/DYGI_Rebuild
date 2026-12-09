@@ -260,18 +260,18 @@ export default async function HomePage() {
               The gaming lab that comes to you
             </h2>
             <p className="mt-5 max-w-[520px] text-lg leading-relaxed">
-              A fully fitted esports bus for schools, community events and celebrations. Pick a
-              date, choose a package, and we bring the experience to your door.
+              A fully fitted esports bus for schools, community events and celebrations. Book a
+              party, or bring the experience to your school.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/dygi-drive"
                 className="cut bg-[#0B0B0C] px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-accent"
               >
-                Check available dates
+                See the Drive
               </Link>
               <Link
-                href="/contact-dygi/business"
+                href="/for-schools"
                 className="cut border-2 border-[#0B0B0C] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em]"
               >
                 Bring it to your school

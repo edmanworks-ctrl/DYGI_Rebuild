@@ -8,6 +8,7 @@ import { SiteSearch } from '@/components/SiteSearch';
 const topLinks = [
   { href: '/', label: 'Home' },
   { href: '/dygi-drive', label: 'DYGI Drive' },
+  { href: '/for-schools', label: 'For schools' },
   { href: '/store', label: 'Store' },
   { href: '/events', label: 'Events' },
   { href: '/contact-dygi', label: 'Contact' },

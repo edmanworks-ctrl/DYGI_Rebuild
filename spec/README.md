@@ -28,7 +28,8 @@ stack is settled as **Next.js App Router**.
 | File | Purpose |
 |---|---|
 | `README.md` | This index |
-| `decisions.md` | **The ledger.** D-01…D-07, the stack, the accepted defaults, open items |
+| `decisions.md` | **The ledger.** D-01…D-08, the stack, the accepted defaults, open items |
+| `portfolio-map.md` | **Portfolio map (Dec 7).** Which site each audience lands on; why Drive gets its own site (D-08) |
 | `audit-findings.md` | Live crawl of Dec 2, 2026: stack evidence, route status, bugs, site generations |
 | `requirements.md` | FR-01…FR-21 + NFRs + out of scope |
 | `design.md` | IA/navigation, route map, booking flow + state machine, 404 behaviour |
@@ -52,11 +53,12 @@ stack is settled as **Next.js App Router**.
 
 Replace the vendor's Vite SPA with a **Next.js (App Router) frontend on Vercel**
 that reuses the existing **Sanity** project and **HubSpot** portal. Consolidate
-all money onto **Stripe** (store catalogue, Drive deposits, donations). Build a
-**staff-gated, in-house booking engine** for DYGI Drive alongside a **quote-first
-organisation inquiry** path. Fix the content-integrity failures that are live
-today: three metrics rendering **0+**, past events listed as upcoming, a malformed
-event date, a one-URL sitemap from January 2025, and no robots.txt.
+all money onto **Stripe** (store catalogue, donations). dygi.org links to the
+separate **DYGI Drive site** with a teaser (D-08); the staff-gated in-house booking
+engine and org inquiry are built there, not here. Fix the content-integrity
+failures that are live today: three metrics rendering **0+**, past events listed
+as upcoming, a malformed event date, a one-URL sitemap from January 2025, and no
+robots.txt.
 
 ---
 
@@ -71,6 +73,7 @@ event date, a one-URL sitemap from January 2025, and no robots.txt.
 | 5 | GitHub org for the new repo; Vercel owner of record | DYGI | Yes — T-06 |
 | 6 | App promo video with captions, or confirm "not available" | DYGI | No — placeholder section |
 | 7 | Booking & refund policy approved (default: deposit refundable until 7 days out) | DYGI | `/terms` copy |
+| 8 | **DYGI Drive site URL** — `drive.dygi.org` assumed; confirm with Hal (portfolio map "still open" #3) | DYGI | Teaser CTA only — no dead link |
 
 ---
 

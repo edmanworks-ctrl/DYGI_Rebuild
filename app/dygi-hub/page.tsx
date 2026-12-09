@@ -36,10 +36,10 @@ export default function HubPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
-              href="/contact-dygi/business"
+              href="/contact-dygi/enroll"
               className="cut bg-accent px-7 py-4 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
             >
-              RSVP for the opening
+              Sign up for the opening
             </Link>
             <Link
               href="/locations"

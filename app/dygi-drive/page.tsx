@@ -2,37 +2,22 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { CtaBand } from '@/components/CtaBand';
+import { driveBookingHref } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'DYGI Drive',
   description:
-    'Book the DYGI Drive — a mobile gaming and tech lab for schools, community events, and celebrations across the Twin Cities.',
+    'The DYGI Drive is a truck with gaming PCs and instructors that comes to you — a mobile gaming and tech lab for schools, community events, and celebrations across the Twin Cities.',
   alternates: { canonical: '/dygi-drive' },
 };
 
-const steps = [
-  { title: 'Pick a date', body: 'Tell us the location and the window that works.' },
-  { title: 'Choose a package', body: 'We confirm what is included and the deposit.' },
-  { title: 'We roll up', body: 'Staff arrive with equipment, setup, and coaches.' },
-];
+const bookIsExternal = driveBookingHref.startsWith('http');
 
-const faqs = [
-  {
-    q: 'What ages is it for?',
-    a: 'Primary is ages 10–18, but we adapt sessions for younger groups on request.',
-  },
-  {
-    q: 'Do you travel outside the Twin Cities?',
-    a: 'Yes, with travel factored into the quote. Ask us about your venue.',
-  },
-  {
-    q: 'Is a deposit required?',
-    a: 'Yes — the deposit secures the date and is deducted from the total. The balance is due at the event.',
-  },
-  {
-    q: 'Can it run indoors?',
-    a: 'It needs vehicle access plus roughly 20 feet of clearance. We will confirm the setup when you enquire.',
-  },
+const proof = [
+  'Minnesota State Fair',
+  'North Community YMCA',
+  'Phyllis Wheatley',
+  'Sanneh Foundation',
 ];
 
 export default function DrivePage() {
@@ -43,127 +28,100 @@ export default function DrivePage() {
         title="The gaming lab that comes to you"
         intro="A branded mobile gaming and tech lab for schools, community days, and celebrations across the Twin Cities."
       >
+        {bookIsExternal ? (
+          <a
+            href={driveBookingHref}
+            target="_blank"
+            rel="noreferrer"
+            className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+          >
+            Book a party
+          </a>
+        ) : (
+          <Link
+            href={driveBookingHref}
+            className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+          >
+            Book a party
+          </Link>
+        )}
         <Link
-          href="#organisations"
-          className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
-        >
-          Check availability
-        </Link>
-        <Link
-          href="#organisations"
+          href="/for-schools"
           className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-on-dark transition-colors hover:border-accent"
         >
-          For schools & organisations
+          Bring it to your school
         </Link>
       </PageHeader>
 
       <section className="mx-auto max-w-[1296px] px-5 pt-12 lg:px-[clamp(20px,5vw,72px)]">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/drive/drive-01.jpg"
-            alt="The wrapped DYGI Drive truck"
-            className="cut aspect-video w-full object-cover"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/drive/drive-02.jpg"
-            alt="Inside the Drive: gaming chairs under hexagon lights"
-            className="cut aspect-video w-full object-cover"
-          />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/drive/drive-01.jpg"
+          alt="Students playing at the gaming stations inside the DYGI Drive"
+          className="cut aspect-video w-full object-cover"
+        />
       </section>
 
-      <section aria-labelledby="availability" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="availability" className="font-display text-2xl uppercase">
-          Packages & availability
+      <section aria-labelledby="why" className="mx-auto max-w-6xl px-4 py-16">
+        <h2 id="why" className="font-display text-2xl uppercase">
+          Why it exists
         </h2>
-        <div className="mt-6 cut border border-line p-8">
-          <p className="font-semibold">Dates are being opened for this season</p>
-          <p className="mt-2 max-w-2xl text-muted">
-            Self-serve booking goes live with the launch. Send an inquiry now and we will hold a
-            conversation about your date, package pricing, and deposit.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href="/contact-dygi/business"
-              className="cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
+        <p className="mt-3 max-w-2xl text-muted">
+          Not every family can get to a program, so we take the program to them — a fully fitted
+          esports bus that rolls into schools and community spaces across the Twin Cities.
+        </p>
+
+        <h2 className="mt-12 font-display text-2xl uppercase">The proof</h2>
+        <ul className="mt-4 flex flex-wrap gap-3">
+          {proof.map((place) => (
+            <li
+              key={place}
+              className="cut border border-line px-4 py-2 font-label text-sm uppercase tracking-[0.06em] text-ink"
             >
+              {place}
+            </li>
+          ))}
+        </ul>
+
+        {bookIsExternal ? (
+          <p className="mt-10 max-w-2xl text-sm text-muted">
+            Pricing, open dates, what&rsquo;s included, and booking live on the{' '}
+            <a
+              href={driveBookingHref}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-link underline"
+            >
+              DYGI Drive site
+            </a>
+            . For a class, club, or full school, see{' '}
+            <Link href="/for-schools" className="font-semibold text-link underline">
+              For schools
+            </Link>
+            .
+          </p>
+        ) : (
+          <p className="mt-10 max-w-2xl text-sm text-muted">
+            Pricing, open dates, and booking are moving to our own Drive site.{' '}
+            <Link href={driveBookingHref} className="font-semibold text-link underline">
               Send an inquiry
+            </Link>{' '}
+            and we&rsquo;ll help today. For a class, club, or full school, see{' '}
+            <Link href="/for-schools" className="font-semibold text-link underline">
+              For schools
             </Link>
-            <Link
-              href="/events"
-              className="cut border border-[#2C5A73] px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:border-accent"
-            >
-              See where we will be
-            </Link>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {steps.map((step) => (
-            <div key={step.title} className="cut border border-line p-6">
-              <h3 className="font-display text-lg uppercase">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted">{step.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="organisations"
-        aria-labelledby="organisations-heading"
-        className="border-y border-line bg-line/20"
-      >
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 id="organisations-heading" className="font-display text-2xl uppercase">
-            For schools & organisations
-          </h2>
-          <p className="mt-2 max-w-2xl text-muted">
-            Booking for a class, a club, or a community day? We quote by date, headcount, and venue,
-            and we can build the session around a curriculum goal.
+            .
           </p>
-          <ul className="mt-6 grid gap-3 text-muted sm:grid-cols-2">
-            <li>• Confirmed availability and staffing</li>
-            <li>• Deposit and invoice for purchase orders</li>
-            <li>• Travel and setup included in the quote</li>
-            <li>• Optional curriculum tie-in</li>
-          </ul>
-          <Link
-            href="/contact-dygi/business"
-            className="mt-8 inline-block cut bg-accent px-6 py-3.5 font-label text-base font-bold uppercase tracking-[0.06em] text-[#0B0B0C] transition-colors hover:bg-accent-hover"
-          >
-            Request a quote
-          </Link>
-        </div>
-      </section>
-
-      <section aria-labelledby="faq" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 id="faq" className="font-display text-2xl uppercase">
-          Frequently asked questions
-        </h2>
-        <div className="mt-6 divide-y divide-line border-y border-line">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="group py-4">
-              <summary className="cursor-pointer list-none font-semibold marker:content-none">
-                {faq.q}
-                <span aria-hidden="true" className="float-right group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-muted">{faq.a}</p>
-            </details>
-          ))}
-        </div>
+        )}
       </section>
 
       <CtaBand
         title="Bring the Drive to your community"
-        body="Tell us your date and we will confirm availability and pricing."
-        primaryHref="/contact-dygi/business"
-        primaryLabel="Send an inquiry"
-        secondaryHref="/get-involved"
-        secondaryLabel="Sponsor the Drive"
+        body="Book a party for a celebration, or plan a school visit with our team."
+        primaryHref={driveBookingHref}
+        primaryLabel="Book a party"
+        secondaryHref="/for-schools"
+        secondaryLabel="For schools"
       />
     </>
   );
